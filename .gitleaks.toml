@@ -1,0 +1,4 @@
+title = "NexaFlow API Gitleaks config"
+
+[extend]
+useDefault = true
