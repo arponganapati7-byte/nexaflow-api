@@ -1,0 +1,23 @@
+{
+  "name": "nexaflow-api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Versioned OpenAPI snapshots, documentation and developer guides for the NexaFlow API.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1"
+}
