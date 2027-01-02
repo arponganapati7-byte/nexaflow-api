@@ -1,0 +1,53 @@
+name: Contract drift
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: Snapshot matches backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+        with:
+          path: api
+
+      - name: Check out the backend
+        uses: actions/checkout@v7
+        with:
+          repository: arponganapati7-byte/nexaflow-backend
+          path: backend
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: backend/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: backend/pnpm-lock.yaml
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: pnpm install --frozen-lockfile
+
+      - name: Export the current contract
+        working-directory: backend
+        run: pnpm openapi:export "$RUNNER_TEMP/openapi.json"
+
+      - name: Compare with the committed snapshot
+        run: |
+          if diff --unified api/openapi/v1/openapi.json "$RUNNER_TEMP/openapi.json"; then
+            echo "The snapshot matches the backend."
+          else
+            echo "::error::The snapshot differs from the backend contract. Export a new snapshot and open a pull request."
+            exit 1
+          fi
