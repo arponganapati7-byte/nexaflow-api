@@ -10,7 +10,9 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check"
+    "lint": "redocly lint",
+    "docs:build": "redocly build-docs nexaflow@v1 --output site/index.html",
+    "check": "pnpm format:check && pnpm lint"
   },
   "devEngines": {
     "packageManager": {
@@ -21,6 +23,7 @@
   },
   "packageManager": "pnpm@12.30.1",
   "devDependencies": {
+    "@redocly/cli": "^2.99.0",
     "prettier": "^3.10.3"
   }
 }
