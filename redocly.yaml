@@ -1,0 +1,10 @@
+extends:
+  - recommended
+
+apis:
+  nexaflow@v1:
+    root: ./openapi/v1/openapi.json
+
+rules:
+  # The project license has not been chosen yet. Turn this rule back on when it is.
+  info-license: off
