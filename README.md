@@ -20,6 +20,19 @@ arrive in the next changes.
 2. Open a pull request here that updates the snapshot, the changelog and any guides.
 3. Regenerate the API clients in the web and frontend repositories from the new snapshot.
 
+## Updating the snapshot
+
+After a contract change lands on the backend's `main`:
+
+```powershell
+pnpm snapshot
+pnpm lint
+```
+
+Review the diff, add a line to `CHANGELOG.md` and open a pull request. A scheduled workflow
+("Contract drift") compares the committed snapshot with the backend every day and fails when they
+differ. It is a reminder, not a required check, so it never blocks unrelated pull requests.
+
 ## Requirements
 
 - Node.js 24 or newer

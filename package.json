@@ -8,6 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "snapshot": "pnpm --dir ../nexaflow-backend openapi:export ../nexaflow-api/openapi/v1/openapi.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "redocly lint",
